@@ -39,26 +39,38 @@ def login_usuario():
                 print(f"\n[SUCESSO] Login realizado! Usuário validado\n")
                 print("Bem-vindo ao sistema")
                 break
-            else:
-              print("esse login não existe no sistema\n")
-              cadastrar = input("Gostaria de se cadastrar? (Sim/Não) ").strip().lower()
-            if cadastrar == "sim":
-              cadastrar_usuarios()
-            elif cadastrar == "não":
-              break
-def menu():
-  while True:
-    print("Digite 1 para fazer login\n")
-    print("Digite 2 para se Cadastrar\n")
-    print("Digite 3 para sair\n")
-    resposta = input("Digite um dos números acima: ")
-    if resposta == "1":
-      login_usuario()
-    elif resposta == "2":
-      cadastrar_usuarios()
-    elif resposta == "3":
-      print("Ok, obrigado!")
-      break
-    else:
-      print("O que você digitou não está na lista, tente novamente!!!")
-menu()
+           
+           #Pede para o usuário criar uma senha#
+            while True:
+                    print("\nAgora vamos criar uma senha para você\n")
+                    senha=input("Agora digite uma senha: ")
+                    senha2=input("digite novamente sua senha: ")
+            
+            #Se a Senha for diferente da Senha2 roda#
+
+                    if senha != senha2:
+                        print("\nAs senhas não correspondem\n")
+
+           
+            #Se as senhas estiverem iguais roda#
+
+                    elif senha == senha2:
+                        if os.path.exists("senha.json"):
+                            with open("senha.json", "r") as arquivo:
+                                try:
+                                    lista_senhas = json.load(arquivo)
+                                except json.JSONDecodeError:
+                                    lista_senhas = []
+                    else:
+                        lista_senhas = []
+
+                        lista_senhas.append(senha2)
+                    with open("senha.json", "w") as arquivo:
+                        json.dump(lista_senhas, arquivo)
+                    break
+##Parte em que vai ficar o código da area de login##
+    if conta == "2" or conta == "(2)":
+         print("Ok, Vamos fazer seu login\n")
+
+
+cadastroelogin()
